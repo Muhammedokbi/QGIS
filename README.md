@@ -18,8 +18,15 @@ ROBOTAKSI_PROJE/
 └─ README.md
 
 ```
-kulanilan kutubahaneler:
+### Kullanılan Kütüphaneler
 
+Projenin çalışması için aşağıdaki Python kütüphanelerinin yüklü olması gerekir:
+
+* `pymavlink` (Pixhawk haberleşmesi için)
+* `pyserial` (Seri port iletişimi için)
+* `opencv-python` (Görüntü işleme ve görselleştirme için)
+* `pandas` (CSV veri manipülasyonu için - opsiyonel, script içinde kullanıldıysa)
+* `math` & `time` (Standart kütüphaneler)
 
 ---
 
@@ -126,16 +133,38 @@ if 1201 <= idx <= 1401:
 
 Kod çalıştığında `OpenCV` penceresinde aracın konumu ve hedef rotası canlı olarak gösterilir.
 
-### neden qgis sectik:
-QGIS haritaları raster veya vektör katmanlarının oluşmasına olanak verir. Vektör verileri ya nokta, çizgi ya da poligon-özellikli saklanır
+## Haritalama ve QGIS Entegrasyonu
 
-### nasil verileri koyduk:
-katman > falan
+Projede verilerin doğruluğunu test etmek, rotayı görselleştirmek ve parkur analizi yapmak için **QGIS** yazılımı kullanılmıştır.
 
-### verileri nasil tamizledik:
+### Neden QGIS Seçtik?
 
-### sonuç harita:
-gorsellerden harita 
+1. **Vektör Veri Desteği:** QGIS, CSV formatındaki nokta verilerini (Lat/Lon) doğrudan harita katmanı olarak içe aktarmamıza ve bunları vektör (nokta, çizgi, poligon) olarak işlememize olanak tanır.
+2. **Görsel Doğrulama:** Python ile oluşturduğumuz `log_clean.csv` dosyasındaki noktaların gerçek dünyada nereye denk geldiğini (kaldırıma çıkıp çıkmadığını) uydu görüntüleri üzerinde kontrol etmemizi sağlar.
+3. **Hata Ayıklama:** GPS verisinde "sapma" (drift) olan noktaları görsel olarak tespit edip temizlememizi kolaylaştırır.
+
+### Verileri Nasıl Haritaya Ekledik? (Katman Ekleme)
+
+1. **CSV İçe Aktarma:** QGIS menüsünden `Katman > Katman Ekle > Metin Sınırlamalı Katman Ekle (Add Delimited Text Layer)` seçeneği kullanılır.
+2. **Ayarlar:**
+* **Dosya:** `log_clean.csv` seçilir.
+* **X Alanı:** `longitude`
+* **Y Alanı:** `latitude`
+* **Geometri CRS:** `EPSG:4326 (WGS 84)` seçilir.
+
+
+3. **Ekle:** Butonuna basıldığında rota noktaları harita üzerine yerleşir.
+
+### Veri Temizleme ve Rota Çizimi
+
+`text-csv.py` ile matematiksel temizlik yapıldıktan sonra QGIS üzerinde son kontroller yapılır:
+
+* **Görsel Kontrol:** Eğer bir nokta pistin çok dışındaysa, o satır CSV dosyasından manuel olarak veya kod içindeki filtrelerle silinir.
+* **Rota Çizimi (Noktaları Birleştirme):** Otonom sürüş kodu (main.py), bu noktaları sırasıyla takip ederek sanal bir çizgi oluşturur. QGIS'te ise bu noktalar "Points to Path" aracı ile birleştirilerek aracın izleyeceği **Yörünge (Trajectory)** görselleştirilir. Bu sayede virajların keskinliği önceden analiz edilebilir.
+
+### Sonuç Harita
+
+Aşağıdaki görselde, toplanan GPS verilerinin QGIS üzerinde işlenmiş ve uydu görüntüsü üzerine oturtulmuş hali görülmektedir.
 ![qgisarita.png](gorseller/QgisHarita.png)
 
 ### rota çizme:
