@@ -1,7 +1,7 @@
 # Gebze Robotaksi: Harita Oluşturma ve Otonom Sürüş
 
 Bu proje, **C-RTK 9P Pixhawk** GPS modülü kullanılarak bir parkurun haritasının çıkarılmasını, verilerin temizlenmesini ve **Pure Pursuit** algoritması ile aracın otonom olarak sürülmesini içerir.
-
+![modelseti.png](gorseller/ModelSeti.png)
 ---
 
 ## Proje Klasör Yapısı
@@ -13,10 +13,8 @@ ROBOTAKSI_PROJE/
 │   ├─ text-csv.py          # Veri dönüştürme
 │   └─ main.py              # Otonom sürüş (Ana Kod)
 ├─ gorseller/
-│   ├─ GpsSeti.png
-│   ├─ TxtDosyasiOrnegi.png
-│   ├─ OrnekCsvDosyasi.png
-│   └─ Ornekpist.png
+│   ├─ ModelSeti.png
+│   └─ QgisHarita.png
 └─ README.md
 
 ```
@@ -63,7 +61,7 @@ Veriler zaman damgasıyla karışık bir formatta kaydedilir:
 
 ---
 
-## 3️⃣ Verinin İşlenmesi ve Temizlenmesi
+##  Verinin İşlenmesi ve Temizlenmesi
 
 Ham verinin otonom sürüşte kullanılabilmesi için `.csv` formatına dönüştürülmesi gerekir.
 
@@ -93,7 +91,7 @@ latitude,longitude,heading
 
 ---
 
-## 4️⃣ Otonom Sürüş Başlatma (Main)
+##  Otonom Sürüş Başlatma (Main)
 
 Harita hazırlandıktan sonra `main.py` çalıştırılarak otonom sürüş başlatılır.
 
@@ -128,14 +126,18 @@ if 1201 <= idx <= 1401:
 
 Kod çalıştığında `OpenCV` penceresinde aracın konumu ve hedef rotası canlı olarak gösterilir.
 
-neden qgis sectik:
+### neden qgis sectik:
+QGIS haritaları raster veya vektör katmanlarının oluşmasına olanak verir. Vektör verileri ya nokta, çizgi ya da poligon-özellikli saklanır
 
-nasil verileri koyduk:
+### nasil verileri koyduk:
+katman > falan
 
-verileri nasil tamizledik:
+### verileri nasil tamizledik:
 
-sonuç harita:
+### sonuç harita:
+gorsellerden harita 
+![qgisarita.png](gorseller/QgisHarita.png)
 
-rota çizme:
-
-gibi ayir 
+### rota çizme:
+nasil çililiyo onu ogretiyouz 
+rota csv dosyasi çiktisi ve benzerligi
