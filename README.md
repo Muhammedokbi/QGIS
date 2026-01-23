@@ -1,6 +1,7 @@
 # Gebze Robotaksi: Harita Oluşturma ve Otonom Sürüş
 
 Bu proje, **C-RTK 9P Pixhawk** GPS modülü kullanılarak bir parkurun haritasının çıkarılmasını, verilerin temizlenmesini ve **Pure Pursuit** algoritması ile aracın otonom olarak sürülmesini içerir.
+
 ![modelseti.png](gorseller/ModelSeti.png)
 ---
 
