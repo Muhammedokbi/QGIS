@@ -166,6 +166,7 @@ Projede verilerin doğruluğunu test etmek, rotayı görselleştirmek ve parkur 
 ### Sonuç Harita
 
 Aşağıdaki görselde, toplanan GPS verilerinin QGIS üzerinde işlenmiş ve uydu görüntüsü üzerine oturtulmuş hali görülmektedir.
+
 ![qgisarita.png](gorseller/QgisHarita.png)
 
 ---
@@ -178,15 +179,12 @@ Aşağıdaki görselde, toplanan GPS verilerinin QGIS üzerinde işlenmiş ve uy
 * **Geometry Type:** `LineString` (Çizgi) seç.
 * **OK** de.
 
-
 2. **Çizimi Yap:**
 * **Kalem** (`Toggle Editing`) ikonuna tıkla.
 * **Çizgi Ekle** (`Add Line Feature`) ikonuna tıkla.
 * Haritada yolu çiz (Tıkla, tıkla, tıkla...).
 * Bitince **Sağ Tıkla** > `id` kutusuna `1` yaz > **OK**.
 * **Kalem** ikonuna tekrar bas ve **Save** (Kaydet) de.
-
-
 
 ---
 
