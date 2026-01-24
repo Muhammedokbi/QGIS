@@ -168,6 +168,8 @@ Projede verilerin doğruluğunu test etmek, rotayı görselleştirmek ve parkur 
 Aşağıdaki görselde, toplanan GPS verilerinin QGIS üzerinde işlenmiş ve uydu görüntüsü üzerine oturtulmuş hali görülmektedir.
 ![qgisarita.png](gorseller/QgisHarita.png)
 
+---
+
 ### 1. Bölüm: Rotayı Çiz (Çizgi Oluştur)
 
 1. **Katman Oluştur:**
