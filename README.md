@@ -168,6 +168,90 @@ Projede verilerin doğruluğunu test etmek, rotayı görselleştirmek ve parkur 
 Aşağıdaki görselde, toplanan GPS verilerinin QGIS üzerinde işlenmiş ve uydu görüntüsü üzerine oturtulmuş hali görülmektedir.
 ![qgisarita.png](gorseller/QgisHarita.png)
 
-### rota çizme:
-nasil çililiyo onu ogretiyouz 
-rota csv dosyasi çiktisi ve benzerligi
+### 1. Bölüm: Rotayı Çiz (Çizgi Oluştur)
+
+1. **Katman Oluştur:**
+* Menü: `Layer` > `Create Layer` > `New Shapefile Layer...`
+* **Dosya Adı:** `rota_cizim` (bir yere kaydet).
+* **Geometry Type:** `LineString` (Çizgi) seç.
+* **OK** de.
+
+
+2. **Çizimi Yap:**
+* **Kalem** (`Toggle Editing`) ikonuna tıkla.
+* **Çizgi Ekle** (`Add Line Feature`) ikonuna tıkla.
+* Haritada yolu çiz (Tıkla, tıkla, tıkla...).
+* Bitince **Sağ Tıkla** > `id` kutusuna `1` yaz > **OK**.
+* **Kalem** ikonuna tekrar bas ve **Save** (Kaydet) de.
+
+
+
+---
+
+### 2. Bölüm: Çizgiyi Noktalara Çevir
+
+Robot çizgiyi değil, noktaları takip eder.
+
+1. Menü: `Vector` > `Geometry Tools` > `Extract Vertices`.
+2. **Input Layer:** `rota_cizim` (az önce çizdiğin).
+3. **Run** (Çalıştır) de.
+4. *(Sol tarafta katmanlarda "Vertices" oluştu).*
+
+---
+
+### 3. Bölüm: Hassas Koordinatları Hesapla (En Önemlisi!)
+
+Koordinatların virgülden sonra **3 hane değil, 15 hane** olması için burayı dikkatli yap.
+
+1. Soldaki **Vertices** katmanına **Sağ Tıkla** > **Open Attribute Table** (Öznitelik Tablosunu Aç).
+2. Tablonun üstündeki **Hesap Makinesi** (Abaküs ikonu / Field Calculator) butonuna tıkla.
+
+#### A) Latitude (Enlem) Sütunu Aç:
+
+* **Output field name:** `latitude`
+* **Output field type:** `Decimal number (real)`
+* **Output field length:** `20`
+* **Precision (Duyarlılık):** **`15`** (BUNU YAPMAZSAN HATA OLUR!)
+* **Expression (İfade) kutusuna:** `$y`
+* **OK** de.
+
+#### B) Longitude (Boylam) Sütunu Aç:
+
+* *(Tekrar Hesap Makinesi ikonuna tıkla)*
+* **Output field name:** `longitude`
+* **Output field type:** `Decimal number (real)`
+* **Output field length:** `20`
+* **Precision (Duyarlılık):** **`15`**
+* **Expression kutusuna:** `$x`
+* **OK** de.
+
+#### C) Heading (Açı) Sütunu Aç:
+
+* *(Tekrar Hesap Makinesi ikonuna tıkla)*
+* **Output field name:** `heading`
+* **Output field type:** `Decimal number (real)`
+* **Output field length:** `20`
+* **Precision (Duyarlılık):** **`15`**
+* **Expression kutusuna:** `"angle"` (Çift tırnak içinde yaz).
+* **OK** de.
+
+*(Şimdi tablonda bol basamaklı, hassas sayılar oluştu).*
+
+---
+
+### 4. Bölüm: Temiz Çıktı Al (CSV Kaydet)
+
+Gereksiz her şeyi atıp sadece robotun istediğini kaydediyoruz.
+
+1. **Vertices** katmanına **Sağ Tıkla** > `Export` > `Save Features As...`
+2. **Format:** `CSV` seç.
+3. **Filename:** `log_clean` (İstediğin yere kaydet).
+4. **GEOMETRY:** `No geometry` seç. **(Bunu seçmek zorundasın, çünkü koordinatları elle oluşturduk, QGIS karıştırmasın.)**
+5. **Select fields to export (Dışa aktarılacak alanlar):** Bu listeyi genişlet.
+* `id`, `vertex_index`, `vertex_part`, `distance`, `angle` `vertex_part_index` -> **Bunların tikini KALDIR.**
+* Sadece **`latitude`**, **`longitude`**, **`heading`** tikli kalsın.
+
+
+6. **OK** de.
+
+**SONUÇ:** Artık CSV dosyanı açtığında `40.79012345678` gibi uzun ve hassas koordinatlar göreceksin. Robotun sorunsuz çalışır.
